@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import java.util.Map;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/staff/management")
@@ -98,4 +99,50 @@ public class StaffManagementController {
                         "Staff account created successfully!")
         );
     }
+public record StaffSummary(
+        Long id,
+        String fullName,
+        String email,
+        String role,
+        java.time.LocalDateTime createdAt
+) {}
+
+@GetMapping
+public ResponseEntity<?> getAllStaff(HttpSession session) {
+
+    Long staffId = (Long) session.getAttribute("staffId");
+
+    if (staffId == null) {
+        return ResponseEntity.status(401)
+                .body(Map.of("message", "Please log in first."));
+    }
+
+    StaffAccount currentStaff =
+            repository.findById(staffId).orElse(null);
+
+    if (currentStaff == null) {
+        return ResponseEntity.status(401)
+                .body(Map.of("message", "Staff account not found."));
+    }
+
+    if (!"ADMIN".equalsIgnoreCase(currentStaff.getRole())) {
+        return ResponseEntity.status(403)
+                .body(Map.of("message",
+                        "Only administrators can view staff accounts."));
+    }
+
+    List<StaffSummary> staffList = repository.findAll()
+            .stream()
+            .map(staff -> new StaffSummary(
+                    staff.getId(),
+                    staff.getFullName(),
+                    staff.getEmail(),
+                    staff.getRole(),
+                    staff.getCreatedAt()
+            ))
+            .toList();
+
+    return ResponseEntity.ok(staffList);
+}
+
 }

@@ -10,200 +10,520 @@
 </head>
 <body>
 
-    <div class="dashboard-container">
+<div class="dashboard-container">
 
-        <aside class="sidebar">
+    <aside class="sidebar">
 
-    <a class="brand" href="staff_dashboard.html">
-        <img src="logo.png" alt="EDU-BRIDGE Logo">
-    </a>
-
-    <nav class="side-nav" aria-label="Staff navigation">
-
-        <a class="nav-link" href="staff_dashboard.html">
-            Dashboard
+        <a class="brand" href="staff_dashboard.html">
+            <img src="logo.png" alt="EDU-BRIDGE Logo">
         </a>
 
-        <a class="nav-link" href="staff_records.html">
-            Student Records
-        </a>
+        <nav class="side-nav" aria-label="Staff navigation">
+            <a class="nav-link" href="staff_dashboard.html">Dashboard</a>
+            <a class="nav-link" href="staff_records.html">Student Records</a>
+            <a class="nav-link" href="staff_applications.html">Applications</a>
+            <a class="nav-link active" href="staff_management.html">Manage Staff</a>
+        </nav>
 
-        <a class="nav-link" href="staff_applications.html">
-            Applications
-        </a>
+        <a class="logout-link" href="#" id="staffLogout">Log out</a>
 
-        <a class="nav-link active" href="staff_management.html">
-            Manage Staff
-        </a>
+    </aside>
 
-    </nav>
+    <main class="main-content">
 
-    <a class="logout-link" href="#" id="staffLogout">
-        Log out
-    </a>
-
-</aside>
-
-        <main class="main-content">
-
-    <div class="management-intro">
-        <div class="intro-icon">👥</div>
-        <div>
-            <h2>Manage Staff Accounts</h2>
-            <p>Create and manage staff accounts for EDU-BRIDGE.</p>
-        </div>
-    </div>
-
-    <section class="staff-form-card">
-
-        <div class="staff-form-heading">
+        <div class="management-intro">
+            <div class="intro-icon">👥</div>
             <div>
-                <h2>Create Staff Account</h2>
-                <p>Enter the details below to register a new staff member.</p>
+                <h2>Manage Staff Accounts</h2>
+                <p>Create and manage staff accounts for EDU-BRIDGE.</p>
             </div>
-            <span class="admin-label">ADMIN</span>
         </div>
 
-        <form id="createStaffForm">
+        <!-- CREATE STAFF ACCOUNT -->
+        <section class="staff-form-card">
 
-            <div class="staff-form-grid">
-
-                <div class="staff-field">
-                    <label for="fullName">Full Name</label>
-                    <input type="text" id="fullName"
-                           placeholder="Enter full name" required>
+            <div class="staff-form-heading">
+                <div>
+                    <h2>Create Staff Account</h2>
+                    <p>Enter the details below to register a new staff member.</p>
                 </div>
-
-                <div class="staff-field">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email"
-                           placeholder="Enter email address" required>
-                </div>
-
-                <div class="staff-field">
-                    <label for="password">Password</label>
-                    <input type="password" id="password"
-                           placeholder="At least 8 characters"
-                           minlength="8" required>
-                    <small>Minimum of 8 characters.</small>
-                </div>
-
-                <div class="staff-field">
-                    <label for="confirmPassword">Confirm Password</label>
-                    <input type="password" id="confirmPassword"
-                           placeholder="Confirm password" required>
-                </div>
-
+                <span class="admin-label">ADMIN</span>
             </div>
 
-            <div class="staff-security-note">
-                <span>🔒</span>
-                <p>
-                    New accounts are automatically assigned the STAFF role.
-                    Only administrators can create staff accounts.
-                </p>
-            </div>
+            <form id="createStaffForm">
 
-            <div class="staff-form-actions">
-                <button type="reset" class="secondary-btn">Clear Form</button>
-                <button type="submit" class="primary-btn">
-                    Create Staff Account
+                <div class="staff-form-grid">
+
+                    <div class="staff-field">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName"
+                               placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="staff-field">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                               placeholder="Enter email address" required>
+                    </div>
+
+                    <div class="staff-field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password"
+                               placeholder="At least 8 characters"
+                               minlength="8" required>
+                        <small>Minimum of 8 characters.</small>
+                    </div>
+
+                    <div class="staff-field">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword"
+                               placeholder="Confirm password" required>
+                    </div>
+
+                </div>
+
+                <div class="staff-security-note">
+                    <span>🔒</span>
+                    <p>
+                        New accounts are automatically assigned the STAFF role.
+                        Only administrators can create staff accounts.
+                    </p>
+                </div>
+
+                <div class="staff-form-actions">
+                    <button type="reset" class="secondary-btn">
+                        Clear Form
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+                        Create Staff Account
+                    </button>
+                </div>
+
+                <p id="staffMessage" class="staff-message"></p>
+
+            </form>
+
+        </section>
+
+        <!-- REGISTERED STAFF LIST -->
+        <section class="staff-list-card">
+
+            <div class="staff-list-heading">
+                <div>
+                    <h2>Registered Staff Members</h2>
+                    <p>View all staff accounts registered in EDU-BRIDGE.</p>
+                </div>
+
+                <button type="button" id="refreshStaff"
+                        class="refresh-staff-btn">
+                    ↻ Refresh List
                 </button>
             </div>
 
-            <p id="staffMessage" class="staff-message"></p>
+            <div class="staff-list-toolbar">
 
-        </form>
+                <div class="staff-search">
+                    <label for="searchStaff">Search Staff</label>
+                    <input type="search" id="searchStaff"
+                           placeholder="Search by name or email...">
+                </div>
 
-    </section>
+                <div class="staff-filter">
+                    <label for="roleFilter">Filter by Role</label>
+                    <select id="roleFilter">
+                        <option value="ALL">All Roles</option>
+                        <option value="ADMIN">ADMIN</option>
+                        <option value="STAFF">STAFF</option>
+                    </select>
+                </div>
 
-    <div class="management-footer">
-        EDU-BRIDGE Student Enrollment Management System
-    </div>
+            </div>
 
-</main>
-    </div>
+            <div class="staff-count">
+                <span id="staffCount">Loading staff accounts...</span>
+            </div>
 
-    <script>
-        const form = document.getElementById("createStaffForm");
-        const message = document.getElementById("staffMessage");
+            <div class="staff-table-container">
 
-        async function checkAdmin() {
-            try {
-                const response = await fetch("/api/staff/me", {
-                    credentials: "same-origin"
-                });
+                <table class="staff-table">
 
-                if (!response.ok) {
-                    window.location.href = "staff_login.html";
-                    return;
-                }
+                    <thead>
+                        <tr>
+                            <th>Staff ID</th>
+                            <th>Full Name</th>
+                            <th>Email Address</th>
+                            <th>Role</th>
+                            <th>Date Registered</th>
+                        </tr>
+                    </thead>
 
-                const data = await response.json();
+                    <tbody id="staffTableBody">
+                        <tr>
+                            <td colspan="5" class="staff-table-message">
+                                Loading staff accounts...
+                            </td>
+                        </tr>
+                    </tbody>
 
-                if (data.role !== "ADMIN") {
-                    alert("Only administrators can access this page.");
-                    window.location.href = "staff_dashboard.html";
-                }
+                </table>
 
-            } catch (error) {
-                window.location.href = "staff_login.html";
-            }
-        }
+            </div>
 
-        checkAdmin();
+            <p id="staffListMessage" class="staff-list-message"></p>
 
-        form.addEventListener("submit", async function(event) {
-            event.preventDefault();
+        </section>
 
-            const fullName = document.getElementById("fullName").value.trim();
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value;
-            const confirmPassword = document.getElementById("confirmPassword").value;
+        <div class="management-footer">
+            EDU-BRIDGE Student Enrollment Management System
+        </div>
 
-            if (password !== confirmPassword) {
-                message.textContent = "Passwords do not match.";
-                return;
-            }
+    </main>
 
-            try {
-                const response = await fetch("/api/staff/management/create", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    credentials: "same-origin",
-                    body: JSON.stringify({
-                        fullName: fullName,
-                        email: email,
-                        password: password
-                    })
-                });
+</div>
 
-                const result = await response.json();
+<script>
 
-                message.textContent = result.message;
+    const form = document.getElementById("createStaffForm");
+    const message = document.getElementById("staffMessage");
 
-                if (response.ok) {
-                    form.reset();
-                }
+    const staffTableBody =
+        document.getElementById("staffTableBody");
 
-            } catch (error) {
-                message.textContent = "Unable to create staff account.";
-            }
-        });
+    const staffCount =
+        document.getElementById("staffCount");
 
-        document.getElementById("staffLogout").addEventListener("click", async function(event) {
-            event.preventDefault();
+    const staffListMessage =
+        document.getElementById("staffListMessage");
 
-            await fetch("/api/staff/logout", {
-                method: "POST",
+    const searchStaff =
+        document.getElementById("searchStaff");
+
+    const roleFilter =
+        document.getElementById("roleFilter");
+
+    let allStaff = [];
+
+    // Check ADMIN access
+    async function checkAdmin() {
+
+        try {
+
+            const response = await fetch("/api/staff/me", {
                 credentials: "same-origin"
             });
 
+            if (!response.ok) {
+                window.location.href = "staff_login.html";
+                return false;
+            }
+
+            const data = await response.json();
+
+            if (data.role !== "ADMIN") {
+                alert("Only administrators can access this page.");
+                window.location.href = "staff_dashboard.html";
+                return false;
+            }
+
+            return true;
+
+        } catch (error) {
+
             window.location.href = "staff_login.html";
+            return false;
+
+        }
+    }
+
+    // Safely display database text
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, function(character) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[character];
         });
-    </script>
+
+    }
+
+    // Format registration date
+    function formatDate(dateValue) {
+
+        if (!dateValue) {
+            return "Not available";
+        }
+
+        const date = new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Not available";
+        }
+
+        return date.toLocaleDateString("en-PH", {
+            year: "numeric",
+            month: "short",
+            day: "numeric"
+        });
+
+    }
+
+    // Load all registered staff
+    async function loadStaff() {
+
+        staffListMessage.textContent = "";
+        staffTableBody.innerHTML = `
+            <tr>
+                <td colspan="5" class="staff-table-message">
+                    Loading staff accounts...
+                </td>
+            </tr>
+        `;
+
+        try {
+
+            const response = await fetch("/api/staff/management", {
+                method: "GET",
+                credentials: "same-origin"
+            });
+
+            if (response.status === 401) {
+                window.location.href = "staff_login.html";
+                return;
+            }
+
+            if (response.status === 403) {
+                staffTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="staff-table-message">
+                            Only administrators can view staff accounts.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Unable to retrieve staff accounts. HTTP " +
+                    response.status);
+            }
+
+            allStaff = await response.json();
+
+            displayStaff();
+
+        } catch (error) {
+
+            console.error("Staff loading error:", error);
+
+            staffTableBody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="staff-table-message">
+                        Unable to load staff accounts.
+                    </td>
+                </tr>
+            `;
+
+            staffCount.textContent = "Staff list unavailable.";
+
+            staffListMessage.textContent =
+                "Please check your server and staff management API.";
+
+        }
+
+    }
+
+    // Display and filter staff
+    function displayStaff() {
+
+        const searchValue =
+            searchStaff.value.trim().toLowerCase();
+
+        const selectedRole = roleFilter.value;
+
+        const filteredStaff = allStaff.filter(staff => {
+
+            const name = (staff.fullName || "").toLowerCase();
+            const email = (staff.email || "").toLowerCase();
+            const role = (staff.role || "").toUpperCase();
+
+            const matchesSearch =
+                name.includes(searchValue) ||
+                email.includes(searchValue);
+
+            const matchesRole =
+                selectedRole === "ALL" ||
+                role === selectedRole;
+
+            return matchesSearch && matchesRole;
+
+        });
+
+        staffCount.textContent =
+            "Showing " + filteredStaff.length +
+            " of " + allStaff.length + " staff accounts";
+
+        if (filteredStaff.length === 0) {
+
+            staffTableBody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="staff-table-message">
+                        No staff accounts found.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        staffTableBody.innerHTML = filteredStaff.map(staff => {
+
+            const role = (staff.role || "STAFF").toUpperCase();
+
+            return `
+                <tr>
+                    <td>${escapeHTML(staff.id)}</td>
+                    <td>${escapeHTML(staff.fullName)}</td>
+                    <td>${escapeHTML(staff.email)}</td>
+                    <td>
+                        <span class="staff-role-badge ${role === "ADMIN" ? "admin-role" : "staff-role"}">
+                            ${escapeHTML(role)}
+                        </span>
+                    </td>
+                    <td>${escapeHTML(formatDate(staff.createdAt))}</td>
+                </tr>
+            `;
+
+        }).join("");
+
+    }
+
+    // Search staff
+    searchStaff.addEventListener("input", displayStaff);
+
+    // Filter by role
+    roleFilter.addEventListener("change", displayStaff);
+
+    // Refresh button
+    document.getElementById("refreshStaff")
+        .addEventListener("click", loadStaff);
+
+    // Create staff account
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const fullName =
+            document.getElementById("fullName").value.trim();
+
+        const email =
+            document.getElementById("email").value.trim();
+
+        const password =
+            document.getElementById("password").value;
+
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        if (password !== confirmPassword) {
+
+            message.textContent = "Passwords do not match.";
+            message.style.color = "red";
+            return;
+
+        }
+
+        message.textContent = "Creating staff account...";
+
+        try {
+
+            const response = await fetch("/api/staff/management/create", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    fullName: fullName,
+                    email: email,
+                    password: password
+                })
+            });
+
+            const result = await response.json();
+
+            message.textContent =
+                result.message || "Request completed.";
+
+            if (response.ok) {
+
+                message.style.color = "green";
+
+                form.reset();
+
+                // Automatically update registered staff list
+                await loadStaff();
+
+            } else {
+
+                message.style.color = "red";
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            message.textContent =
+                "Unable to create staff account.";
+
+            message.style.color = "red";
+
+        }
+
+    });
+
+    // Staff logout
+    document.getElementById("staffLogout")
+        .addEventListener("click", async function(event) {
+
+            event.preventDefault();
+
+            try {
+
+                await fetch("/api/staff/logout", {
+                    method: "POST",
+                    credentials: "same-origin"
+                });
+
+            } catch (error) {
+
+                console.error("Logout error:", error);
+
+            }
+
+            window.location.href = "staff_login.html";
+
+        });
+
+    // Initialize page
+    async function initializePage() {
+
+        const isAdmin = await checkAdmin();
+
+        if (isAdmin) {
+            await loadStaff();
+        }
+
+    }
+
+    initializePage();
+
+</script>
 
 </body>
 </html>
